@@ -1,0 +1,49 @@
+name: Yayınla
+# "kurulum" dalına parçalar hâlinde gelen kurulum dosyalarını birleştirir, özetlerini doğrular,
+# sürüm sayfasını açar ve programların baktığı surum.json dosyasını yeniler.
+on:
+  push:
+    branches: [kurulum]
+permissions:
+  contents: write
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Birleştir ve doğrula
+        run: |
+          set -e
+          mkdir -p cikti
+          python3 - <<'PY'
+          import glob, hashlib, json, os
+          s = json.load(open("surum.json", encoding="utf-8"))
+          for k in ("windows", "mac"):
+              name = s[k]["url"].rsplit("/", 1)[1]
+              h, n = hashlib.sha256(), 0
+              with open("cikti/" + name, "wb") as out:
+                  for p in sorted(glob.glob(f"parca/{name}.*")):
+                      b = open(p, "rb").read()
+                      out.write(b); h.update(b); n += len(b)
+              assert h.hexdigest() == s[k]["sha256"] and n == s[k]["boyut"], f"{name} doğrulanamadı"
+              print(name, n, "doğru")
+          with open("notlar.md", "w", encoding="utf-8") as f:
+              f.write("\n".join("- " + x for x in s["notlar"]) + "\n")
+          open("surum.txt", "w").write(s["surum"])
+          PY
+      - name: Sürüm sayfası
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat surum.txt)
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target main --title "Otomatik Seçim $V" --notes-file notlar.md --latest cikti/*
+      - name: surum.json (programlar bunu okur)
+        run: |
+          cp surum.json /tmp/surum.json
+          V=$(cat surum.txt)
+          rm -rf parca cikti
+          git fetch origin main && git checkout -f -B main origin/main
+          cp /tmp/surum.json surum.json
+          git add surum.json
+          git -c user.name="yayin" -c user.email="yayin@users.noreply.github.com" commit -m "Sürüm $V"
+          git push origin main
