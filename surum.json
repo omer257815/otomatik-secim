@@ -1,20 +1,17 @@
 {
- "surum": "2.3.0",
+ "surum": "2.3.1",
  "notlar": [
-  "Liste satır satır denetleniyor, hiçbir numara sessizce atlanmıyor",
-  "Kopyalamadan önce fotoğraflara bakabilirsiniz",
-  "Aynı numara iki makinede varsa hangisinin alınacağını soruyor",
-  "Son işler ekranı: eksik numarayı çifte sorun, düzeltip ekleyin",
-  "Fotoğraflar notlara göre klasörlere ayrılıyor (kapak, 10x15 gibi)"
+  "Program içinden güncelleme denemesi",
+  "Başka bir değişiklik yok, lisansınız ve ayarlarınız kalır"
  ],
  "windows": {
-  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.0/Otomatik-Secim-2.3.0-Windows-Kurulum.exe",
-  "sha256": "f0a88328b12b9d64e58009b7932fd767d59b359d31ca17f82e5a89fe00933624",
-  "boyut": 95264340
+  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.1/Otomatik-Secim-2.3.1-Windows-Kurulum.exe",
+  "sha256": "0e353bceb2e8429aad3f47ff319611685778fd0c597eddf5b47c9cfbecef3f42",
+  "boyut": 95263305
  },
  "mac": {
-  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.0/Otomatik-Secim-2.3.0-Mac.dmg",
-  "sha256": "726e30bf81d769dbc5537f9ffba2b2c3605bb2f74f2cbbce070c094d357830fb",
-  "boyut": 118843576
+  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.1/Otomatik-Secim-2.3.1-Mac.dmg",
+  "sha256": "1c199648fdd5ddbd36006ed58d7029d228fdec92c7e5a5e211098ca32322b8f1",
+  "boyut": 118846844
  }
 }
