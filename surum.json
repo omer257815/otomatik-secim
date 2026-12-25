@@ -1,0 +1,20 @@
+{
+ "surum": "2.3.0",
+ "notlar": [
+  "Liste satır satır denetleniyor, hiçbir numara sessizce atlanmıyor",
+  "Kopyalamadan önce fotoğraflara bakabilirsiniz",
+  "Aynı numara iki makinede varsa hangisinin alınacağını soruyor",
+  "Son işler ekranı: eksik numarayı çifte sorun, düzeltip ekleyin",
+  "Fotoğraflar notlara göre klasörlere ayrılıyor (kapak, 10x15 gibi)"
+ ],
+ "windows": {
+  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.0/Otomatik-Secim-2.3.0-Windows-Kurulum.exe",
+  "sha256": "f0a88328b12b9d64e58009b7932fd767d59b359d31ca17f82e5a89fe00933624",
+  "boyut": 95264340
+ },
+ "mac": {
+  "url": "https://github.com/omer257815/otomatik-secim/releases/download/v2.3.0/Otomatik-Secim-2.3.0-Mac.dmg",
+  "sha256": "726e30bf81d769dbc5537f9ffba2b2c3605bb2f74f2cbbce070c094d357830fb",
+  "boyut": 118843576
+ }
+}
